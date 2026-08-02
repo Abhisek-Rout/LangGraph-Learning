@@ -1,0 +1,23 @@
+1. Add a sidebar with Title + A Start Chat Button + A title named 'My Conversations'
+2. Generate dynamic thread-id and add it to the session
+3. Display the thread-id in sidebar.
+
+****************************************************************************
+1. On Click of new chat open a new chat window
+    * generate a new thread_id
+    * save it in session
+    * reset message history
+
+****************************************************************************
+1. Create a list to store all thread_ids
+2. Load all the thread ids in the sidebar
+3. Convert the sidebar text to clickable buttons
+
+****************************************************************************
+1. On click of a particular thread id load that particular conversation
+    - extract the thread_id and fetch all the messages from that thread
+    - fill the message in messsage history
+
+****************************************************************************
+1. Make sure the latest conversation is visible at the top.
+2. Instead of thread_id give meaningful name to thread.
