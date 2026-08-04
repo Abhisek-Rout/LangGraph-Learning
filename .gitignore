@@ -17,6 +17,7 @@ ENV/
 # OS
 .DS_Store
 Thumbs.db
+08_chatbot_optimise/backend/chatbot_optimiz.db
 
 # Environment variables
 .env
