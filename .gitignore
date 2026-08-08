@@ -13,6 +13,7 @@ ENV/
 .idea/
 *.swp
 *.swo
+.indices/
 
 # OS
 .DS_Store

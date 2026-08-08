@@ -10,7 +10,7 @@ conn = get_connection()
 
 checkpointer = SqliteSaver(conn)
 
-llm = ChatOllama(model="gemma3:4b")
+llm = ChatOllama(model="qwen3.5:4b")
 
 
 def chat_node(state: ChatState):

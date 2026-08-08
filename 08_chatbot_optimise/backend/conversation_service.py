@@ -1,5 +1,7 @@
 from langchain_core.messages import HumanMessage
 
+from .observability import observe
+
 from .chatbot import chatbot
 
 try:
@@ -14,6 +16,7 @@ class ConversationService:
         self.chatbot = chatbot_instance or chatbot
         self.llm = llm or (ChatOllama(model="gemma3:4b") if ChatOllama is not None else None)
 
+    @observe(name="generate_conversation_title", as_type="generation")
     def generate_conversation_title(self, user_input: str) -> str:
         cleaned = " ".join(user_input.strip().split())
 

@@ -1,3 +1,4 @@
+from .observability import get_langfuse_handler
 from .chatbot import chatbot as default_chatbot
 
 from .conversation_repository import ConversationRepository
@@ -6,7 +7,6 @@ from .conversation_service import ConversationService
 from langchain_core.messages import HumanMessage
 
 import uuid
-
 
 class ConversationManager:
 
@@ -84,11 +84,22 @@ class ConversationManager:
             title = self.service.generate_conversation_title(user_input)
             self.repository.update_title(thread_id, title)
 
+        # Attach langfuse callback handler lazily; if Langfuse isn't available,
+        # omit callbacks so the app still runs without the optional dependency.
+        handler = get_langfuse_handler()
+
         config = {
             "configurable": {
                 "thread_id": thread_id
-            }
+            },
+            "metadata": {
+                "thread_id": thread_id
+            },
+            "run_name": "chat_turn",
         }
+
+        if handler is not None:
+            config["callbacks"] = [handler]
 
         stream = self.chatbot.stream(
             {
